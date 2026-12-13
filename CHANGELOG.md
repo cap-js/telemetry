@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
+## Version 2.2.1 - tbd
+
+### Changed
+
+- `db.connection_string` is no longer set on DB spans: it is deprecated in the OpenTelemetry semantic conventions and the binding's url may embed credentials. `server.address`, `server.port` and `db.namespace` remain
+- `url.scheme`, `url.path` and `url.query` of the root HTTP server span are no longer overwritten and keep the values of `@opentelemetry/instrumentation-http`. As a result, `url.path` is the full request path (e.g. `/odata/v4/catalog/Books` instead of `/Books`), and `url.full`, which the semantic conventions define for client spans only, is no longer set on server spans
+
+### Fixed
+
+- Request headers whose names contain `token`, `secret`, `api-key`/`apikey`, `session` or `password` (e.g. `x-auth-token`, `x-client-secret`, `x-csrf-token`, `apikey`, `x-session-id`) are now always masked on the root HTTP span, in addition to the patterns in `cds.log.mask_headers`
+- Sensitive query parameters (e.g. `sig`, `X-Amz-Signature`) in `url.query` of the root HTTP span are redacted as configured for `@opentelemetry/instrumentation-http` (`redactedQueryParamsServer`)
+
 ## Version 2.2.0 - 2026-10-29
 
 ### Added
