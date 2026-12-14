@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
 ### Changed
 
-- `db.connection_string` is no longer set on DB spans: it is deprecated in the OpenTelemetry semantic conventions and the binding's url may embed credentials. `server.address`, `server.port` and `db.namespace` remain
+- `db.user` and `db.connection_string` are no longer set on DB spans: both are deprecated in the OpenTelemetry semantic conventions and carry credentials (the binding's url may embed them). `server.address`, `server.port` and `db.namespace` remain
 - `url.scheme`, `url.path` and `url.query` of the root HTTP server span are no longer overwritten and keep the values of `@opentelemetry/instrumentation-http`. As a result, `url.path` is the full request path (e.g. `/odata/v4/catalog/Books` instead of `/Books`), and `url.full`, which the semantic conventions define for client spans only, is no longer set on server spans
 
 ### Fixed

@@ -135,10 +135,13 @@ describe('tracing attributes', () => {
       for (const each of _db_spans[kind]) expect(got).to.containSubset([each])
     }
 
-    test('no db.connection_string is exported', async () => {
+    test('no db.user or db.connection_string is exported', async () => {
       await SELECT.from('sap.capire.bookshop.Books')
       expect(dbSpans().length).to.be.gte(1)
-      for (const s of dbSpans()) expect(s.attributes).not.to.have.property('db.connection_string')
+      for (const s of dbSpans()) {
+        expect(s.attributes).not.to.have.property('db.user')
+        expect(s.attributes).not.to.have.property('db.connection_string')
+      }
     })
 
     // Swaps credentials.url in place, which is only safe on sqlite: `database` wins over `url` there,
