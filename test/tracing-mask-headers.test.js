@@ -15,7 +15,9 @@ describe('tracing mask headers with custom cds.log.mask_headers', () => {
       authorization: 'Bearer PLACEHOLDER',
       'proxy-authorization': 'Basic PLACEHOLDER',
       cookie: 'sid=PLACEHOLDER',
-      'x-custom-secret-info': 'PLACEHOLDER', //> matched by the custom pattern
+      'x-custom-info': 'PLACEHOLDER', //> matched only by the custom pattern
+      'x-custom-secret-info': 'PLACEHOLDER', //> matched by both the custom and the always-on patterns
+      'x-api_key': 'PLACEHOLDER', //> underscore variant of api-key
       'x-auth-token': 'PLACEHOLDER' //> matched by the always-on patterns
     }
     const id = cds.utils.uuid()

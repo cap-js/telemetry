@@ -162,6 +162,7 @@ describe('tracing attributes', () => {
           await SELECT.from('sap.capire.bookshop.Books')
           expect(dbSpans().length, url).to.be.gte(1)
           for (const s of dbSpans()) expect(JSON.stringify(s.attributes), url).not.to.include('DB-SECRET')
+          for (const s of dbSpans()) expect(s.attributes, url).not.to.have.property('db.connection_string')
         }
       } finally {
         for (const k of Object.keys(creds)) if (!(k in original)) delete creds[k]
