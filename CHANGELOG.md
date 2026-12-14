@@ -13,7 +13,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
 ### Fixed
 
-- Request headers whose names contain `token`, `secret`, `api-key`/`apikey`, `session` or `password` (e.g. `x-auth-token`, `x-client-secret`, `x-csrf-token`, `apikey`, `x-session-id`) are now always masked on the root HTTP span, in addition to the patterns in `cds.log.mask_headers`
+- Request headers whose names contain `authorization` (e.g. `authorization`, `proxy-authorization`), `cookie` (e.g. `cookie`, `set-cookie`), `token`, `secret`, `api-key`/`apikey`, `session` or `password` (e.g. `x-auth-token`, `x-client-secret`, `x-csrf-token`, `apikey`, `x-session-id`) are now always masked, even if `cds.log.mask_headers` is overridden, on the root HTTP span, in addition to the patterns in `cds.log.mask_headers`
 - Sensitive query parameters (e.g. `sig`, `X-Amz-Signature`) in `url.query` of the root HTTP span are redacted as configured for `@opentelemetry/instrumentation-http` (`redactedQueryParamsServer`)
 
 ## Version 2.2.0 - 2026-10-29
