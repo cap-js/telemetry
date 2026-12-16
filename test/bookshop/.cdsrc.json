@@ -126,6 +126,11 @@
       }
     }
   },
+  "[custom-mask-headers]": {
+    "log": {
+      "mask_headers": ["/x-custom/i"]
+    }
+  },
   "[native-fetch]": {
     "remote": {
       "native_fetch": true

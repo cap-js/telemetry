@@ -71,7 +71,7 @@ describe('tracing', () => {
   })
 
   // Incoming HTTP instrumentation produces a SERVER span (SpanKind.SERVER === 1) per request,
-  // carrying the mount-relative `url.path`. Two independent mechanisms suppress that span:
+  // carrying the full request `url.path`. Two independent mechanisms suppress that span:
   //   - the sampler's `ignoreIncomingPaths` (set at the top of this file for /odata/v4/admin/Authors)
   //   - the `ignoreIncomingRequestHook` (MyIgnoreIncomingRequestHook: /odata/v4/admin/Authors + /Books(252))
   // A non-ignored path still produces a SERVER span; the ignored paths must produce none.
@@ -81,7 +81,7 @@ describe('tracing', () => {
 
     // Baseline: a non-ignored path DOES yield an incoming SERVER span.
     await asExternalClient(() => GET('/odata/v4/admin/Books', admin))
-    await eventually(() => expect(serverSpansFor('/Books')).to.have.lengthOf(1))
+    await eventually(() => expect(serverSpansFor('/odata/v4/admin/Books')).to.have.lengthOf(1))
 
     // Sampler path: /odata/v4/admin/Authors is in ignoreIncomingPaths -> no SERVER span.
     reset()
@@ -95,7 +95,7 @@ describe('tracing', () => {
     reset()
     await asExternalClient(() => GET('/odata/v4/admin/Books(252)', admin))
     await eventually(() => {
-      expect(serverSpansFor('/Books(252)')).to.have.lengthOf(0)
+      expect(serverSpansFor('/odata/v4/admin/Books(252)')).to.have.lengthOf(0)
     })
   })
 
