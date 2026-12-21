@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
 ### Fixed
 
-- Request headers whose names contain `ticket` (e.g. `x-sap-logon-ticket`) or `assertion` (e.g. `x-sap-assertion`) are now always masked on the root HTTP span, like the other credential headers
+- The `MYSAPSSO2` (SAP logon ticket) and `SAP-Connectivity-Authentication` (principal propagation) request headers are now always masked on the root HTTP span, like the other credential headers
 
 ## Version 2.2.1 - 2026-12-16
 

@@ -19,8 +19,8 @@ describe('tracing mask headers with custom cds.log.mask_headers', () => {
       'x-custom-secret-info': 'PLACEHOLDER', //> matched by both the custom and the always-on patterns
       'x-api_key': 'PLACEHOLDER', //> underscore variant of api-key
       'x-auth-token': 'PLACEHOLDER', //> matched by the always-on patterns
-      'x-sap-logon-ticket': 'PLACEHOLDER', //> SAP SSO logon ticket
-      'x-sap-assertion': 'PLACEHOLDER' //> SAP assertion ticket
+      mysapsso2: 'PLACEHOLDER', //> SAP logon/reentrance ticket sent as a header
+      'sap-connectivity-authentication': 'Bearer PLACEHOLDER' //> principal propagation via the connectivity proxy
     }
     const id = cds.utils.uuid()
     const headers = { ...masked, 'x-correlation-id': id, 'x-plain': 'keep-me' }
