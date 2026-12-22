@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
+## Version 2.2.2 - tbd
+
+### Fixed
+
+- The `MYSAPSSO2` (SAP logon ticket) and `SAP-Connectivity-Authentication` (principal propagation) request headers are now always masked on the root HTTP span, like the other credential headers
+
 ## Version 2.2.1 - 2026-12-16
 
 ### Fixed
