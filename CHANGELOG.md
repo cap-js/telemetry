@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 ### Fixed
 
 - The `MYSAPSSO2` (SAP logon ticket) and `SAP-Connectivity-Authentication` (principal propagation) request headers are now always masked on the root HTTP span, like the other credential headers
+- `ConsoleSpanExporter` no longer keeps the spans of requests with a `traceparent` header in memory when used with `BatchSpanProcessor`, and prints their traces
 
 ## Version 2.2.1 - 2026-12-16
 
