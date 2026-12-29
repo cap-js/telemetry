@@ -26,7 +26,7 @@ beforeEach(() => {
 // --- helpers ---------------------------------------------------------------
 
 // Builds a minimal ReadableSpan-shaped object. Times are in OTel HrTime = [seconds, nanos].
-function span({ name, traceId, spanId, parentSpanId, startMs = 0, durationMs = 0, attributes = {} }) {
+function span({ name, traceId, spanId, parentSpanId, isRemote, startMs = 0, durationMs = 0, attributes = {} }) {
   const startHr = msToHr(startMs)
   const durationHr = msToHr(durationMs)
   const endHr = msToHr(startMs + durationMs)
@@ -34,7 +34,7 @@ function span({ name, traceId, spanId, parentSpanId, startMs = 0, durationMs = 0
     name,
     kind: 0,
     spanContext: () => ({ traceId, spanId }),
-    parentSpanContext: parentSpanId ? { traceId, spanId: parentSpanId } : undefined,
+    parentSpanContext: parentSpanId ? { traceId, spanId: parentSpanId, isRemote } : undefined,
     startTime: startHr,
     endTime: endHr,
     duration: durationHr,
@@ -275,6 +275,20 @@ describe('ConsoleSpanExporter', () => {
 
       expect(() => exportAndCapture([orphan])).not.to.throw()
       expect(infoCalls.length).to.equal(0)
+    })
+
+    it('treats a span with a remote parent as a root, independent of cds.context', () => {
+      // With BatchSpanProcessor, export() runs from a timer, i.e., outside of the request's cds.context.
+      const TRACE = '7'.repeat(32)
+      const root = span({ name: 'root', traceId: TRACE, spanId: 'r0', parentSpanId: 'ext', isRemote: true })
+      const child = span({ name: 'child', traceId: TRACE, spanId: 'c0', parentSpanId: 'r0' })
+
+      const exporter = new ConsoleSpanExporter()
+      exporter.export([child, root], () => {})
+
+      expect(infoCalls.length).to.equal(1)
+      expect(infoCalls[0][0]).to.include('root').and.to.include('child')
+      expect(exporter._temporaryStorage.size).to.equal(0)
     })
 
     it('treats any span without a parent as a root and emits a primer', () => {
